@@ -1,0 +1,40 @@
+name: 'MarketMind AI Release Sprint'
+description: 'Turn GitHub releases and changelog notes into a governed 7-day LinkedIn, Bluesky, and Telegram sprint.'
+author: 'MarketMind AI'
+branding:
+  icon: 'send'
+  color: 'orange'
+inputs:
+  marketmind_api_key:
+    description: 'Workspace API key (mm_live_...) from MarketMind AI Brand Brain -> Stage 5 Developer API.'
+    required: true
+  api_base_url:
+    description: 'Base URL for the MarketMind AI Headless API.'
+    required: false
+    default: 'https://marketmindhq.pages.dev'
+  brand_url:
+    description: 'Optional public website URL to extract brand context before drafting.'
+    required: false
+    default: ''
+  release_tag:
+    description: 'Release tag or version label (for example v1.4.0).'
+    required: false
+    default: ''
+  release_notes:
+    description: 'Release notes or changelog summary used to seed the 7-day sprint.'
+    required: false
+    default: ''
+  auto_schedule:
+    description: 'Set to true to schedule the first returned deliverable immediately.'
+    required: false
+    default: 'false'
+outputs:
+  campaign_id:
+    description: 'Generated MarketMind AI campaign ID.'
+  item_count:
+    description: 'Number of deliverables staged in Approval Gate.'
+  scheduled_item_id:
+    description: 'First scheduled item ID when auto_schedule is true.'
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
